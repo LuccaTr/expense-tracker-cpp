@@ -1,37 +1,37 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Controle de Gastos</title>
+  <title>Expense Tracker</title>
   <link rel="stylesheet" href="app.css">
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen">
   <main class="max-w-5xl mx-auto px-4 py-10">
     <header class="flex flex-wrap items-end gap-4 mb-8">
       <div class="mr-auto">
-        <h1 class="text-3xl font-bold">Controle de Gastos</h1>
-        <p class="text-slate-500 text-sm">Backend em C++ + SQLite · Frontend em JavaScript puro</p>
+        <h1 class="text-3xl font-bold">Expense Tracker</h1>
+        <p class="text-slate-500 text-sm">C++ + SQLite backend · vanilla JavaScript frontend</p>
       </div>
-      <label class="text-sm">Mês
+      <label class="text-sm">Month
         <input type="month" id="month" class="ml-2 border rounded-lg px-3 py-1.5 bg-white">
       </label>
     </header>
 
     <section class="grid gap-6 md:grid-cols-5 mb-8">
       <div class="md:col-span-2 bg-white rounded-xl shadow-sm p-5">
-        <p class="text-sm text-slate-500">Total do mês</p>
-        <p id="total" class="text-3xl font-bold text-emerald-700 mb-4">R$ 0,00</p>
+        <p class="text-sm text-slate-500">Monthly total</p>
+        <p id="total" class="text-3xl font-bold text-emerald-700 mb-4">€0.00</p>
         <div id="summary" class="space-y-3"></div>
       </div>
 
       <form id="form" class="md:col-span-3 bg-white rounded-xl shadow-sm p-5 grid gap-3 sm:grid-cols-2 content-start">
-        <h2 class="sm:col-span-2 font-semibold">Novo gasto</h2>
-        <input id="description" required maxlength="200" placeholder="Descrição" class="sm:col-span-2 border rounded-lg px-3 py-2">
-        <input id="amount" required type="number" min="0.01" step="0.01" placeholder="Valor (R$)" class="border rounded-lg px-3 py-2">
+        <h2 class="sm:col-span-2 font-semibold">New expense</h2>
+        <input id="description" required maxlength="200" placeholder="Description" class="sm:col-span-2 border rounded-lg px-3 py-2">
+        <input id="amount" required type="number" min="0.01" step="0.01" placeholder="Amount (€)" class="border rounded-lg px-3 py-2">
         <input id="date" required type="date" class="border rounded-lg px-3 py-2">
         <select id="category" class="border rounded-lg px-3 py-2 bg-white"></select>
-        <button class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-lg py-2">Adicionar</button>
+        <button class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-lg py-2">Add</button>
         <p id="error" class="sm:col-span-2 hidden text-sm text-red-600"></p>
       </form>
     </section>
@@ -39,11 +39,11 @@
     <section class="bg-white rounded-xl shadow-sm overflow-hidden">
       <table class="w-full text-sm">
         <thead class="bg-slate-100 text-left text-slate-600">
-          <tr><th class="p-3">Data</th><th class="p-3">Descrição</th><th class="p-3">Categoria</th><th class="p-3 text-right">Valor</th><th class="p-3"></th></tr>
+          <tr><th class="p-3">Date</th><th class="p-3">Description</th><th class="p-3">Category</th><th class="p-3 text-right">Amount</th><th class="p-3"></th></tr>
         </thead>
         <tbody id="rows" class="divide-y"></tbody>
       </table>
-      <p id="empty" class="hidden text-center text-slate-500 py-8">Nenhum gasto neste mês.</p>
+      <p id="empty" class="hidden text-center text-slate-500 py-8">No expenses this month.</p>
     </section>
   </main>
   <script src="app.js"></script>

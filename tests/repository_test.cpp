@@ -13,15 +13,15 @@ protected:
     ExpenseRepository repo{":memory:"};
 
     void SetUp() override {
-        repo.add(make("Mercado", "alimentacao", 25000, "2026-11-05"));
-        repo.add(make("Aluguel", "moradia", 150000, "2026-12-01"));
-        repo.add(make("Restaurante", "alimentacao", 8990, "2026-12-02"));
-        repo.add(make("Uber", "transporte", 2350, "2026-12-03"));
+        repo.add(make("Groceries", "food", 25000, "2026-11-05"));
+        repo.add(make("Rent", "housing", 150000, "2026-12-01"));
+        repo.add(make("Restaurant", "food", 8990, "2026-12-02"));
+        repo.add(make("Taxi", "transport", 2350, "2026-12-03"));
     }
 };
 
 TEST_F(RepositoryTest, AddAndGet) {
-    auto e = repo.add(make("Cinema", "lazer", 4000, "2026-12-04"));
+    auto e = repo.add(make("Cinema", "leisure", 4000, "2026-12-04"));
     EXPECT_EQ(e.id, 5);
     auto found = repo.get(5);
     ASSERT_TRUE(found);
@@ -33,15 +33,15 @@ TEST_F(RepositoryTest, AddAndGet) {
 TEST_F(RepositoryTest, ListIsNewestFirst) {
     auto all = repo.list();
     ASSERT_EQ(all.size(), 4u);
-    EXPECT_EQ(all.front().description, "Uber");
-    EXPECT_EQ(all.back().description, "Mercado");
+    EXPECT_EQ(all.front().description, "Taxi");
+    EXPECT_EQ(all.back().description, "Groceries");
 }
 
 TEST_F(RepositoryTest, FilterByMonthAndCategory) {
     EXPECT_EQ(repo.list("2026-12").size(), 3u);
     EXPECT_EQ(repo.list("2026-11").size(), 1u);
-    EXPECT_EQ(repo.list("", "alimentacao").size(), 2u);
-    EXPECT_EQ(repo.list("2026-12", "alimentacao").size(), 1u);
+    EXPECT_EQ(repo.list("", "food").size(), 2u);
+    EXPECT_EQ(repo.list("2026-12", "food").size(), 1u);
 }
 
 TEST_F(RepositoryTest, SummaryAndTotal) {
@@ -51,7 +51,7 @@ TEST_F(RepositoryTest, SummaryAndTotal) {
 
     auto summary = repo.summary_by_category("2026-12");
     ASSERT_EQ(summary.size(), 3u);
-    EXPECT_EQ(summary[0].category, "moradia");  // biggest first
+    EXPECT_EQ(summary[0].category, "housing");  // biggest first
     EXPECT_EQ(summary[0].total_cents, 150000);
 }
 
@@ -62,7 +62,7 @@ TEST_F(RepositoryTest, Remove) {
 }
 
 TEST_F(RepositoryTest, InputIsNotInterpretedAsSql) {
-    repo.add(make("'); DROP TABLE expenses; --", "outros", 100, "2026-12-05"));
+    repo.add(make("'); DROP TABLE expenses; --", "other", 100, "2026-12-05"));
     EXPECT_EQ(repo.list().size(), 5u);
     EXPECT_EQ(repo.list("", "' OR '1'='1").size(), 0u);
 }

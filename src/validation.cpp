@@ -7,7 +7,7 @@
 
 const std::vector<std::string>& categories() {
     static const std::vector<std::string> list = {
-        "alimentacao", "transporte", "moradia", "saude", "lazer", "educacao", "outros"};
+        "food", "transport", "housing", "health", "leisure", "education", "other"};
     return list;
 }
 

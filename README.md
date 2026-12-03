@@ -82,7 +82,7 @@ ctest --test-dir build --output-on-failure
 ```bash
 curl -X POST localhost:8080/api/expenses \
   -H "Content-Type: application/json" \
-  -d '{"description": "Groceries", "category": "alimentacao", "amount": 89.90, "date": "2026-12-03"}'
+  -d '{"description": "Groceries", "category": "food", "amount": 89.90, "date": "2026-12-03"}'
 
 curl "localhost:8080/api/summary?month=2026-12"
 ```

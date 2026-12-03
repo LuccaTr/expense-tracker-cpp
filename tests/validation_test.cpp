@@ -24,17 +24,17 @@ TEST(Validation, Months) {
 
 TEST(Validation, ExpenseFromJson) {
     auto e = expense_from_json(
-        {{"description", "Mercado"}, {"category", "alimentacao"}, {"amount", 10.1}, {"date", "2026-12-01"}});
+        {{"description", "Groceries"}, {"category", "food"}, {"amount", 10.1}, {"date", "2026-12-01"}});
     EXPECT_EQ(e.amount_cents, 1010);  // rounded correctly, not 1009
-    EXPECT_EQ(e.category, "alimentacao");
+    EXPECT_EQ(e.category, "food");
 
     auto e2 = expense_from_json(
-        {{"description", "Ônibus"}, {"category", "transporte"}, {"amount_cents", 450}, {"date", "2026-12-01"}});
+        {{"description", "Bus ticket"}, {"category", "transport"}, {"amount_cents", 450}, {"date", "2026-12-01"}});
     EXPECT_EQ(e2.amount_cents, 450);
 }
 
 TEST(Validation, RejectsInvalidExpense) {
-    json ok = {{"description", "x"}, {"category", "lazer"}, {"amount", 5}, {"date", "2026-12-01"}};
+    json ok = {{"description", "x"}, {"category", "leisure"}, {"amount", 5}, {"date", "2026-12-01"}};
     EXPECT_NO_THROW(expense_from_json(ok));
 
     auto with = [&](const char* key, json value) {

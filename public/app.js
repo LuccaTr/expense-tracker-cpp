@@ -1,22 +1,22 @@
 const $ = (id) => document.getElementById(id);
 
 const LABELS = {
-  alimentacao: "Alimentação", transporte: "Transporte", moradia: "Moradia",
-  saude: "Saúde", lazer: "Lazer", educacao: "Educação", outros: "Outros",
+  food: "Food", transport: "Transport", housing: "Housing",
+  health: "Health", leisure: "Leisure", education: "Education", other: "Other",
 };
 const COLORS = {
-  alimentacao: "bg-orange-400", transporte: "bg-sky-400", moradia: "bg-violet-400",
-  saude: "bg-rose-400", lazer: "bg-amber-400", educacao: "bg-emerald-400", outros: "bg-slate-400",
+  food: "bg-orange-400", transport: "bg-sky-400", housing: "bg-violet-400",
+  health: "bg-rose-400", leisure: "bg-amber-400", education: "bg-emerald-400", other: "bg-slate-400",
 };
 
-const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
-const money = (cents) => brl.format(cents / 100);
+const eur = new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" });
+const money = (cents) => eur.format(cents / 100);
 
 async function api(path, options = {}) {
   const res = await fetch(path, { headers: { "Content-Type": "application/json" }, ...options });
   if (res.status === 204) return null;
   const body = await res.json();
-  if (!res.ok) throw new Error(body.error || `Erro ${res.status}`);
+  if (!res.ok) throw new Error(body.error || `Error ${res.status}`);
   return body;
 }
 
@@ -58,9 +58,9 @@ function renderRows(expenses) {
       const badge = el("span", "inline-flex items-center gap-1.5");
       badge.append(el("span", `w-2 h-2 rounded-full ${COLORS[e.category]}`), document.createTextNode(LABELS[e.category] ?? e.category));
       cat.append(badge);
-      const del = el("button", "text-slate-400 hover:text-red-600", "Excluir");
+      const del = el("button", "text-slate-400 hover:text-red-600", "Delete");
       del.onclick = async () => {
-        if (!confirm(`Excluir "${e.description}"?`)) return;
+        if (!confirm(`Delete "${e.description}"?`)) return;
         await api(`/api/expenses/${e.id}`, { method: "DELETE" });
         refresh();
       };
